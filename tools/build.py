@@ -22,9 +22,6 @@ n_case = sum(1 for x in json.loads(open('expdata.json').read())['X'] if x['d'] =
 out = (out.replace('__WFCOUNT__', str(n_wf)).replace('__PRINCOUNT__', str(n_pr)).replace('__CASECOUNT__', str(n_case))
           .replace('__WFDATA__', WF).replace('__PRINDATA__', PR))
 import os, re as _re
-E3 = open('exam3/exam3.html', encoding='utf-8').read()
-out = (out.replace('__EX3BOXES__', str(E3.count('type="checkbox"')))
-          .replace('__EX3AUTO__', str(len(_re.findall(r'class="tq" id="[^"]+" data-kind="(?:num|mc)"', E3)))))
 assert '__' not in out.split('<script type="application/json"')[0].replace('__proto__', ''), 'placeholder left'
 open('r-trainer.html', 'w').write(out)
 print(len(out) // 1024, 'KB')

@@ -1,8 +1,8 @@
 import json, os, re, shutil
 from PIL import Image, ImageDraw, ImageFont
 
-VERSION = "1.6"
-DATE = "21.11.2026"
+VERSION = "1.7"
+DATE = "28.11.2026"
 import sys
 OUT = sys.argv[1] if len(sys.argv) > 1 else ".."
 os.makedirs(OUT, exist_ok=True)
@@ -56,7 +56,7 @@ json.dump(manifest, open(f"{OUT}/manifest.webmanifest", "w", encoding="utf-8"), 
 
 # ---------- service worker ----------
 sw = """const CACHE = 'r-trainer-v__VER__';
-const CORE = ['./', 'index.html', 'exam3.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
+const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)));
 });
@@ -84,9 +84,6 @@ self.addEventListener('fetch', e => {
 });
 """.replace("__VER__", VERSION)
 open(f"{OUT}/sw.js", "w").write(sw)
-
-# ---------- exam 3 lesson ----------
-shutil.copy("exam3/exam3.html", f"{OUT}/exam3.html")
 
 # ---------- index.html ----------
 html = open("r-trainer.html", encoding="utf-8").read()
