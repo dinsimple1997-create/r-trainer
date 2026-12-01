@@ -1,8 +1,8 @@
 import json, os, re, shutil
 from PIL import Image, ImageDraw, ImageFont
 
-VERSION = "1.7"
-DATE = "28.11.2026"
+VERSION = "1.8"
+DATE = "01.12.2026"
 import sys
 OUT = sys.argv[1] if len(sys.argv) > 1 else ".."
 os.makedirs(OUT, exist_ok=True)
@@ -38,7 +38,7 @@ icon(180, maskable=True).save(f"{OUT}/apple-touch-icon.png")
 manifest = {
     "name": "Тренажёр R",
     "short_name": "R-тренажёр",
-    "description": "Тренажёр выводов R (t-тесты, непараметрические тесты, таблицы, ANOVA, регрессии), объяснения методов и тренажёр синтаксиса R.",
+    "description": "Тренажёр выводов R (t-тесты, непараметрические тесты, таблицы, ANOVA, регрессии), примеры данных, объяснения методов и тренажёр синтаксиса R.",
     "lang": "ru",
     "start_url": "./",
     "scope": "./",
@@ -56,7 +56,7 @@ json.dump(manifest, open(f"{OUT}/manifest.webmanifest", "w", encoding="utf-8"), 
 
 # ---------- service worker ----------
 sw = """const CACHE = 'r-trainer-v__VER__';
-const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
+const CORE = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png', 'primery-dannyh.xlsx'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)));
 });

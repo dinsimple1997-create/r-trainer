@@ -21,6 +21,8 @@ n_pr = len(json.loads(PR.replace('<\\/', '</'))['L'])
 n_case = sum(1 for x in json.loads(open('expdata.json').read())['X'] if x['d'] == 'case')
 out = (out.replace('__WFCOUNT__', str(n_wf)).replace('__PRINCOUNT__', str(n_pr)).replace('__CASECOUNT__', str(n_case))
           .replace('__WFDATA__', WF).replace('__PRINDATA__', PR))
+DDJ = open('datadata.json').read().replace('</', '<\\/')
+out = out.replace('__DATACOUNT__', str(len(json.loads(open('datadata.json').read())['D']))).replace('__DDATA__', DDJ)
 import os, re as _re
 assert '__' not in out.split('<script type="application/json"')[0].replace('__proto__', ''), 'placeholder left'
 open('r-trainer.html', 'w').write(out)

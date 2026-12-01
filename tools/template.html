@@ -210,6 +210,39 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;background:var(--surface);bord
 .w-out{margin-top:8px;font-size:14.5px}
 .wsvg{display:block;width:100%;height:auto;color:var(--ink)}
 .wdg .btn{padding:6px 10px;font-size:13.5px}
+/* ---- Примеры данных ---- */
+:root{--rY:#f9d9c4;--rX:#cfe2f6;--rN:#d5ecc5;--rP:#ffeaa6;--rID:#e3e6eb;--rH:#e9e3f3}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--rY:#4a3122;--rX:#1f3550;--rN:#273d22;--rP:#4a3f14;--rID:#2a313b;--rH:#352c45}}
+:root[data-theme="dark"]{--rY:#4a3122;--rX:#1f3550;--rN:#273d22;--rP:#4a3f14;--rID:#2a313b;--rH:#352c45}
+.r-Y{background:var(--rY)} .r-X{background:var(--rX)} .r-N{background:var(--rN)} .r-P{background:var(--rP)} .r-ID{background:var(--rID)} .r-H{background:var(--rH)}
+.dt-wrap{overflow-x:auto;margin:8px 16px 0;border:1px solid var(--line);border-radius:10px}
+.dt{border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums;min-width:100%}
+.dt th,.dt td{padding:5px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+.dt thead th{vertical-align:bottom;text-align:center;font-weight:600}
+.dt thead .rl{font-size:11px;font-weight:600;text-transform:none;letter-spacing:.02em}
+.dt thead .cn{font-family:var(--font-mono);font-size:13px}
+.dt thead .cd{font-size:11px;font-weight:400;color:var(--muted);white-space:normal;min-width:90px;max-width:160px;line-height:1.3}
+.dt td.H{color:var(--muted)}
+.dt td.txt{text-align:left}
+.dt-more{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px 16px 0;font-size:13.5px;color:var(--muted)}
+.dt-more .btn{padding:6px 10px;font-size:13.5px}
+.d-legend{display:flex;flex-wrap:wrap;gap:6px;padding:4px 16px 0}
+.d-legend span{font-size:12px;border-radius:999px;padding:2px 9px;border:1px solid var(--line)}
+.d-box{margin:10px 16px 0;background:var(--bg);border-radius:10px;padding:10px 12px;font-size:14.5px}
+.d-box h4{margin:0 0 4px;font-size:13px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.d-box ul{margin:0;padding-left:18px} .d-box li{margin:3px 0}
+.d-x{margin:10px 16px 0}
+.d-x h4{margin:0 0 4px;font-size:14px;font-weight:600}
+.d-x table{border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+.d-x th,.d-x td{border:1px solid var(--line);padding:4px 8px;text-align:right}
+.d-x th{background:var(--bg);font-weight:600;text-align:center} .d-x td:first-child{text-align:left;font-weight:500}
+.d-x .cx{font-family:var(--font-mono);font-size:12px;color:var(--muted);margin-top:4px}
+.d-card .console{margin:8px 16px 0;border-radius:10px}
+.d-card .qs{padding:12px 16px 0;display:flex;flex-direction:column;gap:10px}
+.d-meta{padding:0 16px;font-size:14px;color:var(--muted)}
+.d-meta b{color:var(--ink);font-weight:600}
+.d-dl{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px 0}
+.d-dl .btn{font-size:13.5px;padding:7px 11px;text-decoration:none;display:inline-block}
 </style>
 </head>
 <body>
@@ -246,6 +279,11 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;background:var(--surface);bord
     <div class="chips" id="chips-diag2" aria-label="Вид нарушения" hidden></div>
     <div class="chips" id="chips-exp2" aria-label="Вид кейса" hidden></div>
     <div class="chips" id="chips-wf" aria-label="Вид анализа" hidden></div>
+    <div class="tabs" role="tablist" id="tabs-data" hidden>
+      <button class="tab" role="tab" id="tab-data" aria-selected="true">Наборы данных</button>
+      <button class="tab" role="tab" id="tab-dataref" aria-selected="false">Какой метод выбрать</button>
+    </div>
+    <div class="chips" id="chips-data" aria-label="Группа методов" hidden></div>
   </div>
 </header>
 
@@ -257,6 +295,9 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;background:var(--surface);bord
       <a class="tile" href="#prin"><div class="t-k">Основы</div><div class="t-h">Принципы статистики</div>
         <div class="t-s">__PRINCOUNT__ коротких уроков: единица эксперимента, SD и SE, доверительный интервал и p, мощность, рандомизация и блоки, конфаундеры, взаимодействие, смешанные модели, диагностические тесты, выборка для мониторинга. Интерактивные модели и вопросы</div>
         <div class="t-p" id="home-prin"></div></a>
+      <a class="tile" href="#data"><div class="t-k">Данные</div><div class="t-h">Примеры данных</div>
+        <div class="t-s">__DATACOUNT__ таблиц в том виде, в каком их загружают в R: где Y, где X, ID пары, N и offset. Регрессии, t-тесты, категориальные и непараметрические методы; таблица «какой метод выбрать», CSV и Excel</div>
+        <div class="t-p" id="home-data"></div></a>
       <a class="tile" href="#methods"><div class="t-k">Теория</div><div class="t-h">Методы: объяснения</div>
         <div class="t-s">Простыми словами и на примерах курсов STAT 5101 и VDPAM 5290: тесты, ANOVA и сравнения после F, регрессии, предпосылки, смешанные модели и GLMM</div></a>
       <a class="tile" href="#guide"><div class="t-k">Шпаргалка</div><div class="t-h">Как читать вывод</div>
@@ -309,6 +350,12 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;background:var(--surface);bord
   <section id="view-prin" hidden>
     <div id="prin-box"></div>
   </section>
+  <section id="view-data" hidden>
+    <div id="data-box"></div>
+  </section>
+  <section id="view-dataref" class="guide" hidden>
+    <div id="dataref-box"></div>
+  </section>
 </main>
 
 <nav class="bottom" id="nav" hidden>
@@ -326,6 +373,7 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;background:var(--surface);bord
 <script type="application/json" id="diagdata">__DIAGDATA__</script>
 <script type="application/json" id="wfdata">__WFDATA__</script>
 <script type="application/json" id="prindata">__PRINDATA__</script>
+<script type="application/json" id="datadata">__DDATA__</script>
 <script>
 (function(){
   function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
@@ -1346,9 +1394,107 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;background:var(--surface);bord
     }
   };
 
+
+  /* =================== Примеры данных =================== */
+  var DXRAW = JSON.parse(document.getElementById('datadata').textContent), DXD = DXRAW.D;
+  var DKEY = "r-data-v1";
+  var dd = {cur:0, f:'all', ans:{}, open:{}};
+  try { var s7 = JSON.parse(localStorage.getItem(DKEY) || "null"); if (s7) { dd.cur = s7.cur || 0; dd.f = s7.f || 'all'; dd.ans = s7.ans || {}; } } catch(e) {}
+  function ddsave(){ try { localStorage.setItem(DKEY, JSON.stringify({cur:dd.cur, f:dd.f, ans:dd.ans})); } catch(e) {} }
+  var DTOTQ2 = 0; DXD.forEach(function(d){ DTOTQ2 += d.qs.length; });
+  var ROLE_L = {Y:'Y', X:'X', N:'N', P:'ID пары', ID:'ID', H:'служебный'};
+  var ROLE_T = {Y:'Y — зависимая: что предсказываем, слева от ~', X:'X — независимая: чем объясняем, справа от ~', N:'N / объём: нужен модели, но не X', P:'ID пары: связывает два измерения одного животного', ID:'ID — номер, в анализ не идёт', H:'служебный: R делает сам, в данные не кладут'};
+  function ddDone(d){ var n=0; d.qs.forEach(function(q,i){ var a=dd.ans[d.id+':'+i]; if(a&&a.ok) n++; }); return n; }
+  function ddStats(){ var ok=0, done=0; DXD.forEach(function(d){ var k=ddDone(d); ok+=k; if (k===d.qs.length) done++; }); return {ok:ok, done:done}; }
+  function ddChips(){
+    var el = document.getElementById('chips-data'), h = '<button class="chip" type="button" data-f="all" aria-pressed="'+(dd.f==='all')+'">Все · '+DXD.length+'</button>';
+    Object.keys(DXRAW.secs).forEach(function(k){ var n = DXD.filter(function(d){ return d.sec===k; }).length; h += '<button class="chip" type="button" data-f="'+k+'" aria-pressed="'+(dd.f===k)+'">'+esc(DXRAW.secs[k])+' · '+n+'</button>'; });
+    el.innerHTML = h;
+    el.querySelectorAll('.chip').forEach(function(b){ b.onclick = function(){ dd.f = b.getAttribute('data-f'); dd.cur = 0; ddsave(); renderData(true); }; });
+  }
+  function ddList(){ return DXD.filter(function(d){ return dd.f==='all' || d.sec===dd.f; }); }
+  function ddTable(d, all){
+    var cols = d.cols, n = d.rows.length, show = all ? n : Math.min(n, 12), h = '<div class="dt-wrap"><table class="dt"><thead><tr>';
+    cols.forEach(function(c){ h += '<th class="r-'+c.r+' rl">'+ROLE_L[c.r]+'</th>'; }); h += '</tr><tr>';
+    cols.forEach(function(c){ h += '<th class="r-'+c.r+' cn">'+esc(c.n)+'</th>'; }); h += '</tr><tr>';
+    cols.forEach(function(c){ h += '<th class="r-'+c.r+' cd">'+esc(c.d)+'</th>'; }); h += '</tr></thead><tbody>';
+    for (var i=0;i<show;i++){ h += '<tr>'; d.rows[i].forEach(function(v,j){ var c=cols[j]; h += '<td class="'+(c.r==='H'?'H ':'')+(c.k===null?'txt':'')+'">'+esc(v)+'</td>'; }); h += '</tr>'; }
+    return h + '</tbody></table></div>';
+  }
+  function ddCSV(d){
+    var idx = []; d.cols.forEach(function(c,j){ if (c.r!=='H') idx.push(j); });
+    var L = [idx.map(function(j){ return d.cols[j].n; }).join(',')];
+    d.rows.forEach(function(r){ L.push(idx.map(function(j){ var v=r[j]; return /[",]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; }).join(',')); });
+    var blob = new Blob([L.join('\n')+'\n'], {type:'text/csv'}), a = document.createElement('a');
+    var m = d.code.match(/data = (\w+)/) || d.code.match(/(\w+)\$/); a.download = (m ? m[1] : 'data'+d.id) + '.csv';
+    a.href = URL.createObjectURL(blob); document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  function renderData(scroll){
+    var box = document.getElementById('data-box'), r = ddStats(), h = '';
+    if (route==='data') document.getElementById('stat').textContent = r.ok + " / " + DTOTQ2;
+    ddChips();
+    var L = ddList();
+    if (!dd.cur){
+      h += '<div class="prog"></div><p class="home-lead">Как выглядят «сырые» данные для каждого метода: одна строка — одно наблюдение, один столбец — одна переменная. Цвет шапки — роль столбца. У каждого набора — код R, что покажет R и 2–3 вопроса.</p>';
+      h += '<div class="d-legend" style="padding:0 0 4px">'+['Y','X','N','P','ID','H'].map(function(k){ return '<span class="r-'+k+'">'+ROLE_L[k]+'</span>'; }).join('')+'</div>';
+      var cur = null;
+      L.forEach(function(d){
+        if (d.sec !== cur){ if (cur) h += '</div>'; cur = d.sec; h += '<h3 class="pr-part">'+esc(DXRAW.secs[d.sec])+'</h3><div class="tiles">'; }
+        var k = ddDone(d);
+        h += '<a class="tile pr-tile'+(k===d.qs.length?' done':'')+'" href="#data" data-d="'+d.id+'"><div class="t-h">'+esc(d.title)+'</div>'+
+             '<div class="t-s"><span class="r-Y" style="border-radius:6px;padding:0 5px">Y: '+esc(d.y)+'</span> · <span class="r-X" style="border-radius:6px;padding:0 5px">X: '+esc(d.x)+'</span> · n = '+d.rows.length+'</div>'+
+             '<div class="t-p">'+(k===d.qs.length?'✓ ':'')+'Вопросы: '+k+' из '+d.qs.length+'</div></a>';
+      });
+      if (cur) h += '</div>';
+      h += '<div class="d-dl" style="padding-left:0"><a class="btn ghost" href="primery-dannyh.xlsx" download="STAT5101_примеры_данных.xlsx">Скачать все наборы в Excel</a></div>';
+      box.innerHTML = h;
+      var pg = box.querySelector('.prog'); pg.appendChild(pbox("Решено вопросов", r.ok, DTOTQ2)); pg.appendChild(pbox("Наборов пройдено", r.done, DXD.length));
+      box.querySelectorAll('.pr-tile').forEach(function(a){ a.onclick=function(ev){ ev.preventDefault(); dd.cur=+a.getAttribute('data-d'); ddsave(); renderData(true); }; });
+    } else {
+      var d = DXD.filter(function(x){ return x.id===dd.cur; })[0] || DXD[0], pos = L.indexOf(d), all = !!dd.open[d.id];
+      var roles = []; d.cols.forEach(function(c){ if (roles.indexOf(c.r)<0) roles.push(c.r); });
+      h += '<article class="card d-card"><div class="card-h"><span class="idx">Набор '+(pos+1)+' из '+L.length+'</span><span class="tag">'+esc(d.meth)+'</span></div>';
+      h += '<h2 class="pr-h">'+esc(d.title)+'</h2>';
+      h += '<div class="d-meta">Одна строка = <b>'+esc(d.row)+'</b> · наблюдений: <b>'+d.rows.length+'</b> · Y — <b>'+esc(d.ytype)+'</b></div>';
+      h += '<div class="console">'+esc(d.code)+'</div>';
+      h += '<div class="d-legend">'+roles.map(function(k){ return '<span class="r-'+k+'">'+esc(ROLE_T[k])+'</span>'; }).join('')+'</div>';
+      h += ddTable(d, all);
+      h += '<div class="dt-more">'+(d.rows.length>12 ? (all ? '<span>Показаны все '+d.rows.length+' строк</span><button type="button" class="btn ghost" id="dt-less">Свернуть</button>' : '<span>Показаны 12 из '+d.rows.length+' строк</span><button type="button" class="btn ghost" id="dt-all">Показать все</button>') : '')+'</div>';
+      h += '<div class="d-box"><h4>Как устроены данные</h4><ul>'+d.notes.map(function(t){ return '<li>'+esc(t)+'</li>'; }).join('')+'</ul></div>';
+      h += '<div class="d-box"><h4>Что покажет R на этих данных</h4>'+esc(d.fit)+'</div>';
+      d.extras.forEach(function(x){
+        h += '<div class="d-x"><h4>'+esc(x.title)+'</h4><div style="overflow-x:auto"><table><tr>'+x.head.map(function(c){ return '<th>'+esc(c)+'</th>'; }).join('')+'</tr>';
+        x.rows.forEach(function(rw){ h += '<tr>'+rw.map(function(v){ return '<td>'+esc(v)+'</td>'; }).join('')+'</tr>'; });
+        h += '</table></div>'+(x.code?'<div class="cx">'+esc(x.code)+'</div>':'')+'</div>';
+      });
+      h += '<div class="d-dl"><button type="button" class="btn ghost" id="d-csv">Скачать CSV (для read.csv)</button></div>';
+      h += '<div class="qs">'; d.qs.forEach(function(q,i){ h += qHTML(q, dd.ans[d.id+':'+i], d.id+':'+i, 'Проверь себя · '+(i+1)+' из '+d.qs.length); }); h += '</div>';
+      h += '<div class="pr-nav" style="padding-top:14px"><button type="button" class="btn ghost" id="d-list">← Все наборы</button>'+(pos<L.length-1?'<button type="button" class="btn" id="d-next">Следующий набор →</button>':'')+'</div></article>';
+      box.innerHTML = h;
+      box.querySelectorAll('.q').forEach(function(div){ var k=div.getAttribute('data-k'); qBind(div, d.qs[+k.split(':')[1]], dd.ans, k, ddsave, function(){ var rr=ddStats(); document.getElementById('stat').textContent = rr.ok + " / " + DTOTQ2; }); });
+      var b1 = document.getElementById('dt-all'); if (b1) b1.onclick = function(){ dd.open[d.id]=1; renderData(false); };
+      var b2 = document.getElementById('dt-less'); if (b2) b2.onclick = function(){ dd.open[d.id]=0; renderData(false); };
+      document.getElementById('d-csv').onclick = function(){ ddCSV(d); };
+      document.getElementById('d-list').onclick = function(){ dd.cur=0; ddsave(); renderData(true); };
+      var nx = document.getElementById('d-next'); if (nx) nx.onclick = function(){ dd.cur = L[pos+1].id; ddsave(); renderData(true); };
+    }
+    if (scroll) window.scrollTo({top:0});
+  }
+  function renderDataRef(){
+    var h = '<h2>Какой метод выбрать: смотри на Y и на X</h2><p>Сначала определи, что такое Y (исход) и есть ли X. Колонка справа — когда Y балл, сильно скошен или с выбросами.</p>';
+    h += '<div style="overflow-x:auto"><table><tr><th class="r-Y">Y (исход)</th><th class="r-X">X</th><th>Параметрический метод</th><th>Если Y — балл, скошен, выбросы</th><th>Набор</th></tr>';
+    DXRAW.choose.forEach(function(r){ h += '<tr><td>'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td><code>'+esc(r[2])+'</code></td><td>'+(r[3]&&r[3]!=='—'?'<code>'+esc(r[3])+'</code>':esc(r[3]))+'</td><td>'+esc(r[4])+'</td></tr>'; });
+    h += '</table></div><h2>Роли столбцов</h2><div style="overflow-x:auto"><table>';
+    ['Y','X','N','P','ID','H'].forEach(function(k){ h += '<tr><td class="r-'+k+'" style="font-weight:600;white-space:nowrap">'+ROLE_L[k]+'</td><td>'+esc(ROLE_T[k])+'</td></tr>'; });
+    h += '</table></div><h2>Общие правила «сырых» данных</h2><ol>'+DXRAW.rules.map(function(t){ return '<li>'+esc(t.replace(/^\d+\.\s*/,''))+'</li>'; }).join('')+'</ol>';
+    h += '<p><a href="primery-dannyh.xlsx" download="STAT5101_примеры_данных.xlsx">Скачать все наборы в Excel</a> — на каждом листе цветные роли столбцов, код R и расчёты формулами.</p>';
+    document.getElementById('dataref-box').innerHTML = h;
+  }
+  renderDataRef();
+
   /* =================== Router =================== */
-  var ROUTES = ['home','train','guide','methods','syntax','synref','exp','expref','diag','diagref','wf','prin'];
-  var TITLES = {wf:'Полный анализ в R', prin:'Принципы статистики', home:'Тренажёр R', train:'Тренажёр выводов R', guide:'Тренажёр выводов R', methods:'Тренажёр выводов R', syntax:'Тренажёр синтаксиса R', synref:'Тренажёр синтаксиса R', exp:'Виды экспериментов', expref:'Виды экспериментов', diag:'Предпосылки моделей', diagref:'Предпосылки моделей'};
+  var ROUTES = ['home','train','guide','methods','syntax','synref','exp','expref','diag','diagref','wf','prin','data','dataref'];
+  var TITLES = {data:'Примеры данных', dataref:'Примеры данных', wf:'Полный анализ в R', prin:'Принципы статистики', home:'Тренажёр R', train:'Тренажёр выводов R', guide:'Тренажёр выводов R', methods:'Тренажёр выводов R', syntax:'Тренажёр синтаксиса R', synref:'Тренажёр синтаксиса R', exp:'Виды экспериментов', expref:'Виды экспериментов', diag:'Предпосылки моделей', diagref:'Предпосылки моделей'};
   var route = 'home';
   function renderHome(){
     var r = outSolved(), s = synStats();
@@ -1357,6 +1503,7 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;background:var(--surface);bord
     var wr = wStats(); document.getElementById('home-wf').innerHTML = 'Пройдено анализов '+wr.done+' из '+WW.length+' · вопросов '+wr.ok+' из '+WTOTQ+'<div class="bar"><i style="width:'+Math.round(100*wr.ok/WTOTQ)+'%"></i></div>';
     var pr = pStats(); document.getElementById('home-prin').innerHTML = 'Пройдено уроков '+pr.done+' из '+PL.length+'<div class="bar"><i style="width:'+Math.round(100*pr.ok/PTOTQ)+'%"></i></div>';
     var dr = dStats(); document.getElementById('home-diag').innerHTML = 'Решено '+dr.ok+' из '+DTOTQ+'<div class="bar"><i style="width:'+Math.round(100*dr.ok/DTOTQ)+'%"></i></div>';
+    var ddr = ddStats(); document.getElementById('home-data').innerHTML = 'Решено '+ddr.ok+' из '+DTOTQ2+' · наборов '+ddr.done+' из '+DXD.length+'<div class="bar"><i style="width:'+Math.round(100*ddr.ok/DTOTQ2)+'%"></i></div>';
     document.getElementById('home-syn').innerHTML = 'Решено '+s.ok+' из '+s.tot+' · перепечатано '+s.typed+'<div class="bar"><i style="width:'+Math.round(100*s.ok/s.tot)+'%"></i></div>';
     document.getElementById('stat').textContent = '';
   }
@@ -1369,6 +1516,10 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;background:var(--surface);bord
     document.getElementById('tabs-syn').hidden = !syn;
     document.getElementById('tabs-exp').hidden = !exq;
     document.getElementById('tabs-diag').hidden = !dgq;
+    var dtq = (r==='data'||r==='dataref');
+    document.getElementById('tabs-data').hidden = !dtq;
+    document.getElementById('chips-data').hidden = (r !== 'data');
+    ['data','dataref'].forEach(function(t){ document.getElementById('tab-'+t).setAttribute('aria-selected', r===t?'true':'false'); });
     ['diag','diagref'].forEach(function(t){ document.getElementById('tab-'+t).setAttribute('aria-selected', r===t?'true':'false'); });
     ['exp','expref'].forEach(function(t){ document.getElementById('tab-'+t).setAttribute('aria-selected', r===t?'true':'false'); });
     ['train','guide','methods'].forEach(function(t){ document.getElementById('tab-'+t).setAttribute('aria-selected', r===t?'true':'false'); });
@@ -1390,6 +1541,8 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;background:var(--surface);bord
     if (r==='syntax'||r==='synref') renderSynAll(false);
     if (r==='wf') renderWfAll(false);
     if (r==='prin') renderPrin(false);
+    if (r==='data') renderData(false);
+    if (r==='dataref') document.getElementById('stat').textContent = '';
     if (exq) renderExpAll(false);
     if (dgq) renderDiagAll(false);
     try { if (location.hash !== '#'+r) history.replaceState(null, '', '#'+r); } catch(e) {}
@@ -1398,7 +1551,7 @@ nav.bottom{position:fixed;left:0;right:0;bottom:0;background:var(--surface);bord
   function hashRoute(){ var h = (location.hash||'').replace('#',''); return ROUTES.indexOf(h)>=0 ? h : 'home'; }
 
   document.getElementById('menu-btn').onclick = function(){ show('home'); };
-  ['train','guide','methods','syntax','synref','exp','expref','diag','diagref','wf'].forEach(function(t){ document.getElementById('tab-'+t).onclick = function(){ show(t); }; });
+  ['train','guide','methods','syntax','synref','exp','expref','diag','diagref','wf','data','dataref'].forEach(function(t){ document.getElementById('tab-'+t).onclick = function(){ show(t); }; });
   document.getElementById('prev').onclick = function(){ route==='syntax' ? sgo(-1) : route==='exp' ? xgo(-1) : route==='diag' ? dgo(-1) : route==='wf' ? wgo(-1) : go(-1); };
   document.getElementById('next').onclick = function(){ route==='syntax' ? sgo(1) : route==='exp' ? xgo(1) : route==='diag' ? dgo(1) : route==='wf' ? wgo(1) : go(1); };
   document.getElementById('rand').onclick = function(){ route==='syntax' ? sgoRandom() : route==='exp' ? xgoRandom() : route==='diag' ? dgoRandom() : route==='wf' ? wgoRandom() : goRandom(); };
